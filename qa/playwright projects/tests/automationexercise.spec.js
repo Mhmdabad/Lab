@@ -86,4 +86,22 @@ test.describe("automationexercise site",()=>{
       await page.locator('[data-qa="signup-button"]').click()
       await expect(page.getByText('Email Address already exist!')).toBeVisible()
      })
+     test('Contact Us Form',async({page})=>{
+      await page.goto('https://automationexercise.com/')
+      await expect(page).toHaveURL("https://automationexercise.com/")
+      await page.getByRole('link',{name:" Contact us"}).click()
+      await expect(page.getByText("Get In Touch")).toBeVisible()
+      await page.locator('[data-qa="name"]').fill("mohammed")
+      await page.locator('[data-qa="email"]').fill("mhmd@gmail.com")
+      await page.locator('[data-qa="subject"]').fill("test subject")
+      await page.locator('[data-qa="message"]').fill("test message")
+      await page.locator('[name="upload_file"]').setInputFiles("pathtofile.txt")
+      await page.getByRole("button",{name:"submit"}).click()
+      page.on('dialog', async dialog => {
+         await dialog.accept();
+          });
+      await expect(page.getByText('Success! Your details have been submitted successfully.')).toBeVisible()
+      await page.getByRole("link",{name:" Home"}).click()
+      await expect(page).toHaveURL("https://automationexercise.com/")
+     })
 })
